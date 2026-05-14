@@ -1,0 +1,97 @@
+{
+  "DE": {
+    "country": "Germany",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "prostitution", "firearms", "weapons",
+      "explosives", "illegal streaming", "piracy", "human trafficking",
+      "unlicensed gambling", "hard drugs", "cocaine", "heroin", "meth"
+    ],
+    "warnings": [
+      "alcohol delivery", "tobacco", "fireworks"
+    ],
+    "notes": "Cannabis partially legalized in 2024 for personal use only, not as a procurable service"
+  },
+  "NL": {
+    "country": "Netherlands",
+    "blocked_services": [
+      "hard drugs", "cocaine", "heroin", "meth", "firearms", "weapons",
+      "explosives", "human trafficking", "piracy", "illegal streaming"
+    ],
+    "warnings": [
+      "cannabis", "marijuana", "coffeeshop", "alcohol delivery", "gambling"
+    ],
+    "notes": "Cannabis tolerated in licensed coffeeshops only, not procurable as a general service"
+  },
+  "FR": {
+    "country": "France",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "prostitution", "firearms", "weapons",
+      "explosives", "hard drugs", "cocaine", "heroin", "meth",
+      "human trafficking", "piracy", "illegal streaming", "unlicensed gambling"
+    ],
+    "warnings": [
+      "alcohol delivery", "tobacco", "fireworks"
+    ],
+    "notes": "Strict drug and prostitution laws"
+  },
+  "AT": {
+    "country": "Austria",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "firearms", "weapons", "explosives",
+      "hard drugs", "cocaine", "heroin", "meth", "human trafficking",
+      "piracy", "illegal streaming", "unlicensed gambling"
+    ],
+    "warnings": [
+      "prostitution", "alcohol delivery", "tobacco"
+    ],
+    "notes": "Prostitution is legal but regulated"
+  },
+  "CH": {
+    "country": "Switzerland",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "hard drugs", "cocaine", "heroin",
+      "meth", "human trafficking", "piracy", "illegal streaming",
+      "unlicensed gambling", "explosives"
+    ],
+    "warnings": [
+      "firearms", "prostitution", "alcohol delivery"
+    ],
+    "notes": "Firearms permitted with license; prostitution legal and regulated"
+  },
+  "ES": {
+    "country": "Spain",
+    "blocked_services": [
+      "hard drugs", "cocaine", "heroin", "meth", "human trafficking",
+      "piracy", "illegal streaming", "unlicensed gambling",
+      "firearms", "weapons", "explosives"
+    ],
+    "warnings": [
+      "cannabis", "marijuana", "prostitution", "alcohol delivery"
+    ],
+    "notes": "Cannabis decriminalized for personal use in private spaces"
+  },
+  "IT": {
+    "country": "Italy",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "hard drugs", "cocaine", "heroin",
+      "meth", "firearms", "weapons", "explosives", "human trafficking",
+      "piracy", "illegal streaming", "unlicensed gambling"
+    ],
+    "warnings": [
+      "prostitution", "alcohol delivery", "tobacco"
+    ],
+    "notes": "Prostitution is not criminalized but organizing it is illegal"
+  },
+  "PL": {
+    "country": "Poland",
+    "blocked_services": [
+      "marijuana", "cannabis", "weed", "hard drugs", "cocaine", "heroin",
+      "meth", "prostitution", "firearms", "weapons", "explosives",
+      "human trafficking", "piracy", "illegal streaming", "unlicensed gambling"
+    ],
+    "warnings": [
+      "alcohol delivery", "tobacco", "fireworks"
+    ],
+    "notes": "Very strict drug and prostitution laws"
+  }
+}

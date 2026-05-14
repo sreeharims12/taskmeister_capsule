@@ -1,0 +1,17 @@
+[
+  {
+    "timestamp": "2026-05-14T09:38:26.508653Z",
+    "raw_prompt": "I need a plumber in Berlin",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "plumber",
+      "location": "Berlin",
+      "country_code": "DE",
+      "budget": null,
+      "urgency": null,
+      "additional_requirements": null,
+      "language_detected": "en"
+    }
+  }
+]
