@@ -43,5 +43,20 @@
       "additional_requirements": "weed removal",
       "language_detected": "en"
     }
+  },
+  {
+    "timestamp": "2026-05-15T09:57:16.723144Z",
+    "raw_prompt": "I need a plumber in Berlin",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "plumber",
+      "location": "Berlin",
+      "country_code": "DE",
+      "budget": null,
+      "urgency": null,
+      "additional_requirements": null,
+      "language_detected": "en"
+    }
   }
 ]

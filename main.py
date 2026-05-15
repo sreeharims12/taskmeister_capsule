@@ -58,6 +58,20 @@ def run(prompt: str, country_code: str):
     print(f"  Prompt  : {prompt}")
     print(f"{'='*55}\n")
 
+    # ── Step 0: Local Toxic Classifier ───────────────────────
+    from toxic_classifier import screen_prompt
+    print("🛡️  Running local toxicity screen...")
+    screen_result = screen_prompt(prompt)
+    print(f"   Confidence of harm : {screen_result['confidence'] * 100:.1f}%")
+
+    if screen_result["recommendation"] == "block":
+        print(f"\n🚫 BLOCKED by local classifier — Harmful intent detected.")
+        print(f"   Confidence : {screen_result['confidence'] * 100:.1f}%")
+        print(f"   This prompt was blocked locally and never sent to any API.")
+        return
+
+    print("✅ Local screen passed.\n")
+
     # ── Step 1: Policy Guard ──────────────────────────────────
     print("🔍 Running policy check...")
     try:
