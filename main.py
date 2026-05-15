@@ -68,15 +68,17 @@ def run(prompt: str, country_code: str):
 
     if policy_result["status"] == "blocked":
         print(f"\n🚫 BLOCKED — Policy Violation")
-        print(f"   Reason      : {policy_result['reason']}")
-        print(f"   Policy Note : {policy_result['policy_note']}")
+        print(f"   Understood as : {policy_result.get('interpreted_as', 'N/A')}\n")
+        print(f"   Reason        : {policy_result['reason']}")
+        print(f"   Policy Note   : {policy_result['policy_note']}")
         print(f"\n   This prompt has been rejected and will NOT be sent to the LLM.")
         return
 
     if policy_result["status"] == "warning":
         print(f"\n⚠️  WARNING — Restricted Service")
-        print(f"   Reason      : {policy_result['reason']}")
-        print(f"   Policy Note : {policy_result['policy_note']}")
+        print(f"   Understood as : {policy_result.get('interpreted_as', 'N/A')}\n")
+        print(f"   Reason        : {policy_result['reason']}")
+        print(f"   Policy Note   : {policy_result['policy_note']}")
         confirm = input("\n   Do you want to proceed anyway? (yes/no): ").strip().lower()
         if confirm != "yes":
             print("\n   Request cancelled by user.")
@@ -84,7 +86,8 @@ def run(prompt: str, country_code: str):
         print("   Proceeding with caution...\n")
 
     if policy_result["status"] == "allowed":
-        print("✅ Policy check passed.\n")
+        print(f"✅ Policy check passed.")
+        print(f"   Understood as : {policy_result.get('interpreted_as', 'N/A')}\n")
 
     # ── Step 2: GPT-4 Intent Parsing ─────────────────────────
     print("🤖 Sending to GPT-4 for intent parsing...")

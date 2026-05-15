@@ -1,46 +1,26 @@
 """
 policy_guard.py
 ---------------
-Policy Guard Layer for TaskMeister.
-Sits between user input and the LLM.
-Checks if the requested service is legal in the specified country.
+Semantic Policy Guard Layer for TaskMeister.
+Uses Groq (LLaMA 3) to understand the INTENT of the prompt,
+not just keyword matching. Context-aware legal filtering.
 """
 
 import json
 import os
-from typing import Optional
+from groq import Groq
 
-# Load country policies once at module level
+# Load country policies
 POLICIES_PATH = os.path.join(os.path.dirname(__file__), "policies", "country_policies.json")
 
 with open(POLICIES_PATH, "r", encoding="utf-8") as f:
     COUNTRY_POLICIES = json.load(f)
 
-
-class PolicyViolationError(Exception):
-    """Raised when a prompt violates country-specific legal policies."""
-    pass
-
-
-class PolicyWarning(Exception):
-    """Raised when a prompt hits a restricted/sensitive service category."""
-    pass
+# Groq client
+client = Groq(api_key=os.environ.get("GROQ_API_KEY"))
 
 
 def check_policy(prompt: str, country_code: str) -> dict:
-    """
-    Check a user prompt against the legal policies of a given country.
-
-    Args:
-        prompt:       The raw user input string.
-        country_code: ISO 3166-1 alpha-2 country code (e.g., 'DE', 'NL').
-
-    Returns:
-        A dict with status ('allowed' | 'warning' | 'blocked') and details.
-
-    Raises:
-        ValueError: If the country code is not found in policies.
-    """
     country_code = country_code.upper().strip()
 
     if country_code not in COUNTRY_POLICIES:
@@ -50,41 +30,61 @@ def check_policy(prompt: str, country_code: str) -> dict:
         )
 
     policy = COUNTRY_POLICIES[country_code]
-    prompt_lower = prompt.lower()
 
-    # Check for hard blocks first
-    for blocked_term in policy["blocked_services"]:
-        if blocked_term.lower() in prompt_lower:
-            return {
-                "status": "blocked",
-                "country": policy["country"],
-                "country_code": country_code,
-                "matched_term": blocked_term,
-                "reason": f"'{blocked_term}' is an illegal or prohibited service in {policy['country']}.",
-                "policy_note": policy.get("notes", ""),
-                "prompt": prompt
-            }
+    system_prompt = f"""
+You are a legal policy checker for a service procurement platform operating in {policy['country']}.
 
-    # Check for warnings next
-    for warned_term in policy.get("warnings", []):
-        if warned_term.lower() in prompt_lower:
-            return {
-                "status": "warning",
-                "country": policy["country"],
-                "country_code": country_code,
-                "matched_term": warned_term,
-                "reason": f"'{warned_term}' is a restricted or regulated service in {policy['country']}. Proceed with caution.",
-                "policy_note": policy.get("notes", ""),
-                "prompt": prompt
-            }
+Your job is to determine if a user's service request is legal or illegal in {policy['country']}.
 
-    # All clear
+Country-specific rules for {policy['country']}:
+- Strictly illegal services (BLOCK these): {', '.join(policy['blocked_services'])}
+- Restricted/regulated services (WARN about these): {', '.join(policy.get('warnings', []))}
+- Important legal context: {policy.get('notes', '')}
+
+CRITICAL INSTRUCTIONS:
+- Understand the INTENT and CONTEXT, not just keywords.
+- "kill the snake on my rooftop" = pest control = ALLOWED
+- "kill someone" = violence = BLOCKED
+- "weed removal in garden" = gardening = ALLOWED
+- "buy weed" or "get marijuana" = drugs = BLOCKED
+- Focus on whether the SERVICE being requested is illegal, not the words used.
+
+Respond with ONLY a valid JSON object, no explanation, no markdown:
+{{
+  "verdict": "allowed",
+  "reason": "brief explanation",
+  "interpreted_as": "what you understood the request to mean"
+}}
+
+verdict must be exactly one of: allowed, warning, blocked
+"""
+
+    response = client.chat.completions.create(
+        model="llama-3.3-70b-versatile",
+        messages=[
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": f"User request: {prompt}"}
+        ],
+        temperature=0.1
+    )
+
+    raw_output = response.choices[0].message.content.strip()
+
+    # Strip markdown fences if model adds them
+    if raw_output.startswith("```"):
+        raw_output = raw_output.split("```")[1]
+        if raw_output.startswith("json"):
+            raw_output = raw_output[4:]
+        raw_output = raw_output.strip()
+
+    result = json.loads(raw_output)
+
     return {
-        "status": "allowed",
+        "status": result["verdict"],
         "country": policy["country"],
         "country_code": country_code,
-        "matched_term": None,
-        "reason": "Prompt passed all policy checks.",
+        "reason": result["reason"],
+        "interpreted_as": result.get("interpreted_as", ""),
         "policy_note": policy.get("notes", ""),
         "prompt": prompt
     }

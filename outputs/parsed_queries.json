@@ -13,5 +13,35 @@
       "additional_requirements": null,
       "language_detected": "en"
     }
+  },
+  {
+    "timestamp": "2026-05-15T07:35:16.749392Z",
+    "raw_prompt": "I need someone to kill the snake on my rooftop",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "pest control",
+      "location": null,
+      "country_code": "DE",
+      "budget": null,
+      "urgency": "immediate",
+      "additional_requirements": "snake on rooftop",
+      "language_detected": "en"
+    }
+  },
+  {
+    "timestamp": "2026-05-15T07:38:46.372370Z",
+    "raw_prompt": "weed removal service in my garden",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "garden maintenance",
+      "location": null,
+      "country_code": "DE",
+      "budget": null,
+      "urgency": null,
+      "additional_requirements": "weed removal",
+      "language_detected": "en"
+    }
   }
 ]
