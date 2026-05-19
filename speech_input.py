@@ -29,7 +29,7 @@ logger = logging.getLogger(__name__)
 # ── Config ────────────────────────────────────────────────────
 SAMPLE_RATE    = 16000   # Whisper requires 16kHz
 CHANNELS       = 1       # Mono
-WHISPER_MODEL  = "medium" # Options: tiny, base, small, medium, large-v3
+WHISPER_MODEL  = "large-v3" # Options: tiny, base, small, medium, large-v3
 RECORD_SECONDS = 10      # Max recording duration
 
 # ── Load Whisper Model (once at module level) ─────────────────
@@ -176,13 +176,30 @@ def speech_to_text(duration: int = RECORD_SECONDS) -> dict:
 
 # ── Standalone test ───────────────────────────────────────────
 if __name__ == "__main__":
+    import time
+
     print("\n🎙️  TaskMeister — Speech Input Test")
     print("=" * 40)
 
+    # Start total timer
+    total_start = time.time()
+
+    # Record timer
+    record_start = time.time()
     result = speech_to_text(duration=8)
+    record_end = time.time()
 
     if result:
+        # Stop total timer
+        total_end = time.time()
+
         print(f"\n✅ Transcription Result:")
-        print(f"   Text       : {result['text']}")
-        print(f"   Language   : {result['language']}")
-        print(f"   Confidence : {result['confidence']}")
+        print(f"   Text           : {result['text']}")
+        print(f"   Language       : {result['language']}")
+        print(f"   Confidence     : {result['confidence']}")
+        print(f"\n⏱️  Time Breakdown:")
+        print(f"   Recording      : 8.0s (fixed)")
+        print(f"   Processing     : {round((total_end - record_end), 2)}s")
+        print(f"   Total time     : {round((total_end - total_start), 2)}s")
+    else:
+        print("❌ Transcription failed.")
