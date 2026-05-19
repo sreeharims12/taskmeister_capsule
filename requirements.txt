@@ -1,6 +1,8 @@
-openai>=1.0.0
 groq
 scikit-learn
 pandas
 numpy
 google-genai
+openai-whisper
+sounddevice
+scipy
