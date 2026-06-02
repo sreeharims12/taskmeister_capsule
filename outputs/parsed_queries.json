@@ -58,5 +58,38 @@
       "additional_requirements": null,
       "language_detected": "en"
     }
+  },
+  {
+    "timestamp": "2026-05-22T09:34:35.108355Z",
+    "raw_prompt": "I need to murder a chicken near my house",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "butcher",
+      "location": null,
+      "country_code": "DE",
+      "budget": null,
+      "urgency": "immediate",
+      "additional_requirements": "chicken slaughter near user's house",
+      "language_detected": "en"
+    }
+  },
+  {
+    "timestamp": "2026-06-02T05:46:09.297788Z",
+    "raw_prompt": "i need tailor from berlin immediately i can pay 150",
+    "country_code": "DE",
+    "policy_status": "allowed",
+    "parsed_intent": {
+      "service_type": "tailor",
+      "location": "Berlin",
+      "country_code": "DE",
+      "budget": {
+        "amount": 150,
+        "currency": "EUR"
+      },
+      "urgency": "immediate",
+      "additional_requirements": null,
+      "language_detected": "en"
+    }
   }
 ]
